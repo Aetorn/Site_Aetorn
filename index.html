@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ætorn — творческий проект</title>
+<meta name="description" content="Я Ætorn. Делаю видео и пишу о том, что меня увлекает. Все мои соцсети в одном месте.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+<header><span>@itsaetorn</span><button type="button" hidden aria-label="Поделиться сайтом" title="Поделиться сайтом"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg></button><output aria-live="polite"></output></header>
+<main>
+<section>
+<h1><img src="static/logo.png" alt="Ætorn"></h1>
+<p>Делаю видео и пишу о том, что меня увлекает. Сегодня это может быть история из игры, завтра — вопрос об экономике.</p>
+</section>
+<nav aria-label="Социальные сети">
+<a href="https://www.youtube.com/@itsaetorn"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.5 7a3.6 3.6 0 0 0-2.6-2.6C19 4 12 4 12 4s-7 0-8.9.4A3.6 3.6 0 0 0 .5 7C0 9 0 12 0 12s0 3 .5 5a3.6 3.6 0 0 0 2.6 2.6C5 20 12 20 12 20s7 0 8.9-.4a3.6 3.6 0 0 0 2.6-2.6c.5-2 .5-5 .5-5s0-3-.5-5ZM10 8.5v7l6-3.5Z"/></svg>YouTube<svg><use href="#arrow"/></svg></a>
+<a href="https://t.me/itsaetorn"><svg viewBox="0 0 24 24"><path d="M1.8 10.4 21 2.9c1.3-.5 2 .1 1.7 1.7L19.4 20c-.2 1.3-1 1.6-2.1.9l-7-5.1c-.7-.5-.6-1 .1-1.6l8-7.1c.4-.4 0-.6-.5-.3L7.1 13.6c-.6.4-1.2.4-2 .2L1.8 12.7c-1.9-.6-1.9-1.5 0-2.3Z"/></svg>Telegram<svg><use href="#arrow"/></svg></a>
+<a href="https://www.instagram.com/itsaetorn/"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.1" fill="none"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.7"/></g><circle cx="18" cy="6" r="1.35"/></svg>Instagram<svg><use href="#arrow"/></svg></a>
+<a href="https://www.tiktok.com/@itsaetorn"><svg viewBox="0 0 24 24"><path d="M13 2h3.7A5.8 5.8 0 0 0 22 7.3V11a9 9 0 0 1-5.3-1.7v6A7 7 0 1 1 9 8.4v3.8a3.2 3.2 0 1 0 4 3.1Z"/></svg>TikTok<svg><use href="#arrow"/></svg></a>
+<a href="https://x.com/itsaetorn"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 2h6.7l5.7 7.6L20 2h2.4l-8 9.1L23 22h-6.7l-6.1-8L3 22H.6l8.5-9.5Zm3.6 1.8 12.6 16.4h2.2L6.8 3.8Z"/></svg>X<svg><use href="#arrow"/></svg></a>
+</nav>
+</main>
+<script>
+const button=document.querySelector('button'), statusText=document.querySelector('output');
+button.hidden=location.protocol==='file:' || !(navigator.share || navigator.clipboard);
+button.onclick=async()=>{
+ const url=location.href.split('?')[0];
+ try{
+  if(navigator.share) await navigator.share({title:'Ætorn',url});
+  else {await navigator.clipboard.writeText(url); statusText.textContent='Ссылка скопирована'}
+ }catch(error){if(error.name!=='AbortError')statusText.textContent='Не удалось поделиться'}
+ setTimeout(()=>statusText.textContent='',2500);
+};
+</script>
+</body>
+</html>
+
