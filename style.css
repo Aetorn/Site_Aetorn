@@ -1,34 +1,54 @@
-@font-face{font-family:Geologica;src:url(static/Geologica-Regular.ttf);font-display:swap}
-@font-face{font-family:Geologica;src:url(static/Geologica-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Geologica;src:url(static/Geologica-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Geologica;src:url(static/Geologica-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+:root{color-scheme:dark;--graphite:#16181C;--cream:#F8EEE1;--ice:#9FC8FF;--line:#3c4149;--muted:#c4c0bb}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;font:16px Geologica,sans-serif;background:#02050c url(sky.svg) center bottom/cover no-repeat;color:#eaf7ff;padding:104px 5vw 16vh}
-header{position:absolute;top:32px;width:90%;display:flex;justify-content:space-between;align-items:center;font-size:16px;min-height:44px}
-button{cursor:pointer;border:1px solid #8596b877;background:transparent;color:inherit;width:44px;height:44px;border-radius:50%}
-output{position:absolute;right:56px;font-size:13px}
-main{width:min(100%,960px);text-align:center}
-h1{margin:0 auto;width:min(54vw,490px);aspect-ratio:4.22;overflow:hidden;mix-blend-mode:screen}
-img{width:131%;display:block;position:relative;left:-15.5%;transform:translateY(-41.2%);filter:contrast(1.09)}
-p{margin:32px auto 52px;max-width:510px;font-size:clamp(16px,1.35vw,20px);line-height:1.55;text-wrap:balance;color:#c4cfe2}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-a{font-weight:600;display:flex;align-items:center;gap:9px;padding:0 14px;height:66px;color:inherit;text-decoration:none;background:#0c172cde;backdrop-filter:blur(12px);border:1px solid #bcd9ff44;border-radius:16px;transition:background .18s,color .18s}
-svg{width:23px;height:23px;fill:currentColor;flex:none;vertical-align:middle}
-a svg:last-child{margin-left:auto;width:16px;opacity:.72}
-a:hover,button:hover{background:#eaf7ff;color:#081631}
-:focus-visible{outline:3px solid #47acff;outline-offset:4px}
-@media(max-width:1050px){
-body{padding:96px 6vw 70px}
-header{top:20px;width:88%}
-main{display:block;width:min(100%,460px)}
-nav{grid-template-columns:1fr;gap:10px}
-h1{width:85%}
-
-p{margin:24px auto 32px;font-size:16px}
-a{height:58px;font-size:17px}
-
+body{margin:0;min-height:100svh;background:var(--graphite);color:var(--cream);font:400 16px/1.6 Geologica,sans-serif}
+header,main{width:min(1320px,calc(100% - 112px));margin-inline:auto}
+header{min-height:92px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative}
+.handle{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
+.monogram{font-size:28px;font-weight:600;line-height:1;color:var(--cream)}
+button{display:grid;place-items:center;cursor:pointer;width:44px;height:44px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ice);transition:background .18s,color .18s}
+button[hidden]{display:none}
+output{position:absolute;right:58px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ice);text-align:right}
+.hero{position:relative;isolation:isolate;min-height:clamp(490px,65vh,680px);display:flex;align-items:center;overflow:hidden}
+.intro{position:relative;z-index:1;max-width:680px;padding:62px 0 72px}
+h1{font-size:clamp(88px,13vw,184px);line-height:.95;letter-spacing:-.055em;font-weight:600;margin:0 0 32px}
+.motto{font-weight:600;font-size:clamp(18px,2vw,26px);line-height:1.4;margin:0 0 22px;text-wrap:balance}
+.description{max-width:535px;color:var(--muted);font-size:clamp(15px,1.15vw,18px);margin:0;line-height:1.75}
+.ridge{position:absolute;z-index:0;pointer-events:none;right:-3%;bottom:-1%;width:min(1120px,91%);aspect-ratio:1672/941;background:url(static/ridge.webp) center/100% 100% no-repeat;clip-path:polygon(69% 0,100% 0,100% 100%,0 100%,0 56%,69% 56%);mix-blend-mode:lighten;opacity:.92}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);margin-bottom:56px}
+nav a{min-width:0;min-height:80px;display:flex;align-items:center;gap:11px;padding:18px 20px;font-size:15px;font-weight:600;text-decoration:none;color:var(--cream);background:var(--graphite);transition:background .18s,color .18s}
+nav a+a{border-left:1px solid var(--line)}
+svg{width:21px;height:21px;fill:currentColor;flex:none;vertical-align:middle}
+nav a svg:last-child{width:17px;margin-left:auto;color:var(--ice)}
+nav a:hover,button:hover{background:var(--cream);color:var(--graphite)}
+nav a:hover svg:last-child{color:var(--graphite)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:4px;position:relative;z-index:2}
+@media(max-width:1080px){
+header,main{width:calc(100% - 56px)}
+header{min-height:76px}
+.hero{align-items:flex-start;min-height:0;padding-bottom:clamp(120px,27vw,245px)}
+.intro{padding-top:56px;padding-bottom:5px}
+.ridge{width:100%;right:-6%;bottom:-1%}
+nav{grid-template-columns:1fr 1fr;margin-bottom:28px}
+nav a{min-height:66px;padding:14px 18px;border-bottom:1px solid var(--line)}
+nav a+a{border-left:0}
+nav a:nth-child(even){border-left:1px solid var(--line)}
+nav a:last-child{border-bottom:0;grid-column:1/-1}
 }
 @media(max-width:480px){
-body{padding:88px 6vw 32px}
-header{top:12px;font-size:14px}
-p{margin:20px auto 26px;font-size:15px}
-output{max-width:112px}
+header,main{width:calc(100% - 36px)}
+header{min-height:70px}
+.handle{gap:10px}
+.intro{padding-top:42px}
+h1{font-size:clamp(74px,22vw,108px);margin-bottom:24px}
+.motto{font-size:20px;max-width:310px}
+.description{font-size:15px;line-height:1.65}
+.hero{padding-bottom:180px}
+.ridge{width:115%;right:-6%;bottom:-2%}
+nav{grid-template-columns:1fr}
+nav a{min-height:59px}
+nav a:nth-child(even){border-left:0}
+nav a:last-child{grid-column:auto}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
