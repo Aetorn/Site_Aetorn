@@ -10,12 +10,12 @@ header{min-height:92px;border-bottom:1px solid var(--line);display:flex;align-it
 button{display:grid;place-items:center;cursor:pointer;width:44px;height:44px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ice);transition:background .18s,color .18s}
 button[hidden]{display:none}
 output{position:absolute;right:58px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ice);text-align:right}
-.hero{position:relative;isolation:isolate;min-height:clamp(490px,65vh,680px);display:flex;align-items:center;overflow:hidden}
+.hero{position:relative;isolation:isolate;background:var(--graphite);min-height:clamp(490px,65vh,680px);display:flex;align-items:center;overflow:hidden}
 .intro{position:relative;z-index:1;max-width:680px;padding:62px 0 72px}
 h1{font-size:clamp(88px,13vw,184px);line-height:.95;letter-spacing:-.055em;font-weight:600;margin:0 0 32px}
 .motto{font-weight:600;font-size:clamp(18px,2vw,26px);line-height:1.4;margin:0 0 22px;text-wrap:balance}
 .description{max-width:535px;color:var(--muted);font-size:clamp(15px,1.15vw,18px);margin:0;line-height:1.75}
-.ridge{position:absolute;z-index:0;pointer-events:none;right:-3%;bottom:-1%;width:min(1120px,91%);aspect-ratio:1672/941;background:url(static/ridge.webp) center/100% 100% no-repeat;clip-path:polygon(69% 0,100% 0,100% 100%,0 100%,0 56%,69% 56%);mix-blend-mode:lighten;opacity:.92}
+.ridge{position:absolute;z-index:0;pointer-events:none;right:-3%;bottom:-1%;width:min(1120px,91%);aspect-ratio:1672/941;background:url(static/ridge.webp) center/100% 100% no-repeat;clip-path:polygon(69% 0,100% 0,100% 100%,0 100%,0 56%,69% 56%);mix-blend-mode:lighten;mask-image:linear-gradient(to right,transparent,black 30%);opacity:.92}
 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);margin-bottom:56px}
 nav a{min-width:0;min-height:80px;display:flex;align-items:center;gap:11px;padding:18px 20px;font-size:15px;font-weight:600;text-decoration:none;color:var(--cream);background:var(--graphite);transition:background .18s,color .18s}
 nav a+a{border-left:1px solid var(--line)}
